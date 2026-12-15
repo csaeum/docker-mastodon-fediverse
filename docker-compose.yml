@@ -58,7 +58,7 @@ services:
   # alles (offizielle Vorgabe, siehe docker-compose.yml im Mastodon-Repo).
   # ========================================
   redis:
-    image: redis:7-alpine
+    image: redis:8-alpine
     container_name: ${COMPOSE_PROJECT_NAME}-redis
     restart: unless-stopped
     command: >
