@@ -1,0 +1,37 @@
+# .gitignore - Mastodon - START
+
+# ========================================
+# Laufzeitdaten (niemals ins Git)
+# ========================================
+# Persistente Daten (Postgres, Redis, Elasticsearch, Medien). Die Verzeichnisse
+# selbst bleiben getrackt (.gitkeep) - der "local"-Volume-Treiber mit
+# o:bind/type:none legt sie NICHT selbst an, ein frischer Deploy (z.B. via
+# DockHand aus Git) braeche sonst beim ersten "docker compose up" ab, weil
+# das device-Zielverzeichnis fehlt.
+volumes/*
+!volumes/*/
+volumes/*/*
+!volumes/*/.gitkeep
+# Logs
+logs/
+
+# ========================================
+# CI/CD Build-Artefakte (lokaler Pipeline-Test)
+# ========================================
+dist/
+
+# ========================================
+# Lokale Overrides / echte Secrets
+# ========================================
+.env.local
+.env.*.local
+docker-compose.*.local.yml
+docker-compose.*.local.yaml
+
+# ========================================
+# IDE / OS
+# ========================================
+*.iml
+.DS_Store
+
+# .gitignore - Mastodon - ENDE
