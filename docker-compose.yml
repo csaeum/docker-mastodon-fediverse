@@ -100,7 +100,7 @@ services:
   # weder vom Host noch von aussen erreichbar - kein Traefik-Label.
   # ========================================
   elasticsearch:
-    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.15
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.6.0
     container_name: ${COMPOSE_PROJECT_NAME}-search
     restart: unless-stopped
     environment:
